@@ -11,6 +11,7 @@
 | Sprint | Topic | Score | Break-Fix | Date |
 |--------|-------|-------|-----------|------|
 | 01 | K8s Architecture + KinD + kubectl Fundamentals | 17/20 | 9/10 | 2026-04-26 |
+| 02 | Pods: The Atomic Unit | 19/20 | 10/10 | 2026-04-26 |
 
 ---
 

@@ -90,4 +90,68 @@ kubectl config set-context --current --namespace=[namespace]
 
 ---
 
-*(Entries added here after each sprint)*
+## Pods — Sprint 02
+
+**Create a pod imperatively:**
+```bash
+kubectl run [name] --image=[image] --port=[port]
+```
+
+**Generate YAML without creating (exam essential):**
+```bash
+kubectl run [name] --image=[image] --dry-run=client -o yaml
+kubectl run [name] --image=[image] --dry-run=client -o yaml > pod.yaml
+```
+**When to use:** Any time you need a YAML scaffold fast. Faster than writing from scratch.
+**Common mistake:** Forgetting `--dry-run=client` — without it the pod is created, not just printed.
+
+---
+
+**Fast delete:**
+```bash
+kubectl delete pod [name] --force --grace-period=0
+```
+**When to use:** Every cleanup on the exam. Saves 30 seconds per delete.
+
+---
+
+**Logs:**
+```bash
+kubectl logs [pod]               # current container stdout
+kubectl logs [pod] --previous    # dead container's last output — use for CrashLoopBackOff
+kubectl logs [pod] -f            # stream live
+kubectl logs [pod] -c [container] # multi-container pod — specify which container
+```
+**Common mistake:** Reading current logs when pod is restarting. `--previous` shows WHY it crashed.
+
+---
+
+**Exec into a pod:**
+```bash
+kubectl exec -it [pod] -- /bin/bash
+kubectl exec -it [pod] -c [container] -- /bin/bash   # multi-container
+```
+
+---
+
+**Pod lifecycle states:**
+
+| Status | Meaning |
+|--------|---------|
+| `Pending` | Scheduled but not started — image pulling or node assignment in progress |
+| `Running` | At least one container running |
+| `CrashLoopBackOff` | Container starts, crashes, K8s retries with exponential backoff |
+| `ImagePullBackOff` | Image can't be pulled — tag wrong, registry auth missing |
+| `OOMKilled` | Container exceeded memory limit — kernel killed it |
+| `Completed` | All containers exited 0 (Job pods) |
+
+---
+
+**Key pod facts:**
+- Bare pod (`kubectl run`) = no ownerReferences = mortal. Dies and stays dead.
+- Deployment pod = ownerReferences chain to ReplicaSet → Deployment = self-healing.
+- Pod IP is ephemeral — changes on every restart. Never connect to pods by IP in production.
+- `hostname` inside a pod = pod name.
+- `/etc/resolv.conf` nameserver = CoreDNS ClusterIP (10.96.0.10 by default).
+
+---
