@@ -2,7 +2,7 @@
 
 45-day sprint-based program to pass the CKA exam. Every session is a timed, incident-framed scenario on a named cluster — no lectures, no theory without practice. The exam is 2 hours, ~17 live terminal questions. This program trains for that reality.
 
-**Exam target:** ~2026-06-06 | **Started:** 2026-04-22 | **Current sprint:** 02
+**Exam target:** ~2026-06-06 | **Started:** 2026-04-22 | **Current sprint:** 04
 
 ---
 
@@ -12,6 +12,7 @@
 |--------|-------|-------|-----------|------|
 | 01 | K8s Architecture + KinD + kubectl Fundamentals | 17/20 | 9/10 | 2026-04-26 |
 | 02 | Pods: The Atomic Unit | 19/20 | 10/10 | 2026-04-26 |
+| 03 | Deployments: Desired State + Rolling Updates + Rollbacks | 19/20 | 10/10 | 2026-04-26 |
 
 ---
 

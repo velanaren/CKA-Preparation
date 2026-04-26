@@ -155,3 +155,62 @@ kubectl exec -it [pod] -c [container] -- /bin/bash   # multi-container
 - `/etc/resolv.conf` nameserver = CoreDNS ClusterIP (10.96.0.10 by default).
 
 ---
+
+## Deployments — Sprint 03
+
+**Create a Deployment imperatively:**
+```bash
+kubectl create deployment [name] --image=[image] --replicas=[n] -n [namespace]
+```
+**When to use:** Any time you need a self-healing workload. Faster than writing YAML.
+**Common mistake:** Using `kubectl run` for production workloads — run creates a bare pod, no ReplicaSet, no self-healing.
+
+---
+
+**Update the image (rolling update):**
+```bash
+kubectl set image deployment/[name] [container-name]=[new-image] -n [namespace]
+```
+**When to use:** Deploy a new version. Triggers a rolling update automatically.
+**Common mistake:** Getting the container name wrong. Check `kubectl describe deployment` to find the container name before running set image.
+
+---
+
+**Watch a rolling update / confirm completion:**
+```bash
+kubectl rollout status deployment/[name] -n [namespace]
+```
+
+---
+
+**See revision history:**
+```bash
+kubectl rollout history deployment/[name] -n [namespace]
+```
+
+---
+
+**Rollback:**
+```bash
+kubectl rollout undo deployment/[name] -n [namespace]               # → previous revision
+kubectl rollout undo deployment/[name] --to-revision=[N] -n [ns]   # → specific revision
+```
+**When to use:** Bad deploy detected. Run `rollout history` first to confirm target revision.
+**Common mistake:** Assuming undo goes back to the original image. It goes to the PREVIOUS revision. Use `--to-revision=N` for anything older.
+
+---
+
+**Scale:**
+```bash
+kubectl scale deployment [name] --replicas=[n] -n [namespace]
+```
+
+---
+
+**Rolling update mechanics (exam knowledge):**
+- Default strategy: `RollingUpdate` — `maxUnavailable: 25%`, `maxSurge: 25%`
+- With 3 replicas: 0 unavailable, 1 surge → always 3 running, briefly 4 during update
+- Each image update creates a NEW ReplicaSet. Old RS preserved at 0 replicas — rollback just scales it back up.
+- Deployment → ReplicaSet → Pods (ownership chain). Never manage ReplicaSets directly.
+
+---

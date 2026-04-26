@@ -8,7 +8,7 @@
 START_DATE:      2026-04-22
 EXAM_DATE:       TBD — register ~35 days from start (~2026-05-27)
 TARGET_DATE:     2026-06-06  (45 days from start)
-CURRENT_SPRINT:  03
+CURRENT_SPRINT:  04
 CURRENT_PHASE:   1 — Foundation
 EXAM_READY:      false
 ```
@@ -21,7 +21,7 @@ EXAM_READY:      false
 |--------|-------|---------|-----------|-------|-------|------|-------|
 | 01 | K8s Architecture + KinD | 8/10 | 8/10 | +1 | 17/20 | 2026-04-26 | Unlocked |
 | 02 | Pods | 9/10 | 9/10 | +1 | 19/20 | 2026-04-26 | Unlocked |
-| 03 | Deployments | —/10 | —/10 | —/1 | —/20 | — | — |
+| 03 | Deployments | 9/10 | 9/10 | +1 | 19/20 | 2026-04-26 | Unlocked |
 | 04 | Namespaces + Context Switching | —/10 | —/10 | —/1 | —/20 | — | — |
 | 05 | Services + CoreDNS | —/10 | —/10 | —/1 | —/20 | — | — |
 | 06 | ConfigMaps + Secrets | —/10 | —/10 | —/1 | —/20 | — | — |
@@ -107,4 +107,4 @@ Session 2: —  (Sprint 22, ~Day 42)
 
 Current streak: 1 day
 Longest streak: 1 day
-Last session: 2026-04-26 — Sprint 02 complete (19/20)
+Last session: 2026-04-26 — Sprint 03 complete (19/20)
